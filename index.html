@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Books | Personal Library</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">My<span>Books</span></h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#library">Library</a></li>
+                <li><a href="#readlist">Readlist</a></li>
+                <li><a href="#suggest">Suggest</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">My Curated Collection</span>
+            <h1>Explore a World of <br>Curated Stories</h1>
+            <p>A minimalist showcase of every book I've journeyed through.</p>
+            <a href="#library" class="cta-btn">Explore Books <i data-lucide="arrow-right"></i></a>
+        </div>
+    </header>
+
+    <section class="stats-container">
+        <div class="stat-card">
+            <i data-lucide="book-open"></i>
+            <div class="stat-info">
+                <h3 id="stat-total">0</h3>
+                <p>Total Books</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i data-lucide="bookmark"></i>
+            <div class="stat-info">
+                <h3 id="stat-readlist">0</h3>
+                <p>To Read</p>
+            </div>
+        </div>
+    </section>
+
+
+    <main id="library" class="container">
+        <div class="filter-bar">
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="searchInput" placeholder="Search by title or author...">
+            </div>
+            <select id="genreFilter">
+                <option value="all">All Genres</option>
+            </select>
+        </div>
+
+        <center>
+            <h2 class="section-title" id="read-books">Books I Have Read</h2>
+        </center>
+        <center>
+            <p class="section-subtitle">A curated archive of the stories I’ve finished and loved.</p>
+        </center>
+        <section class="book-grid" id="mainGrid">
+            <div class="loader"></div>
+        </section>
+
+        <center><hr class="section-separator"></center>
+
+        <center>
+            <h2 class="section-title" id="readlist">My Readlist</h2>
+        </center>
+        <center>
+            <p class="section-subtitle">Next up: books I’m excited to start soon.</p>
+        </center>
+        <section class="readlist-section book-grid readlist-grid" id="readlistGrid">
+        </section>
+    </main>
+
+    <section id="suggest" class="suggestion-section">
+        <div class="form-card">
+            <h2>Suggest a Book</h2>
+            <p>Have a favorite? I'd love to hear about it.</p>
+            <form id="suggestForm">
+                <div class="form-group">
+                    <i data-lucide="user"></i>
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <i data-lucide="book"></i>
+                    <input type="text" name="book_name" placeholder="Book Name" required>
+                </div>
+                <div class="form-group">
+                    <i data-lucide="message-circle"></i>
+                    <textarea name="message" placeholder="Why should I read this?" rows="4" required></textarea>
+                </div>
+                <button type="submit" id="submitBtn">Send Recommendation</button>
+                <div id="successMessage" class="success-message">Message sent successfully! Thank you for your
+                    suggestion.</div>
+            </form>
+        </div>
+    </section>
+
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img id="modalCover" src="" alt="Book Cover">
+                </div>
+                <div class="modal-text">
+                    <span id="modalGenre" class="genre-tag"></span>
+                    <h2 id="modalTitle"></h2>
+                    <h4 id="modalAuthor"></h4>
+                    <p id="modalSummary"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyBooks • Built with Passion</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script type="module" src="home.js"></script>
+</body>
+
+</html>
